@@ -1,0 +1,211 @@
+/* ===================== GLOBAL RESET ===================== */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+/* ===================== BODY ===================== */
+body {
+  font-family: ui-sans-serif, system-ui, Arial;
+  color: #e8eefc;
+  background: radial-gradient(circle at top, #0f172a, #05070f);
+
+  /* IMPORTANT: remove flex here (it causes weird centering bugs) */
+  display: block;
+}
+
+/* ===================== WRAPPER ===================== */
+.container {
+  max-width: 1100px;
+  width: 100%;
+
+  margin: 0 auto;
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===================== HEADINGS ===================== */
+h1,
+h2 {
+  text-align: center;
+  margin: 12px 0;
+}
+
+h1 {
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+h2 {
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+/* ===================== DESCRIPTION ===================== */
+.description {
+  max-width: 750px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.7;
+  margin-bottom: 20px;
+  color: #cbd5e1;
+}
+
+/* ===================== CONTROL BAR ===================== */
+.control-bar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+
+  padding: 10px 14px;
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ===================== SELECT ===================== */
+select {
+  padding: 10px 14px;
+  border-radius: 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0b1220;
+
+  color: #e8eefc;
+  font-size: 14px;
+}
+
+/* ===================== GRID ===================== */
+.grid {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* clean 2x2 layout */
+  gap: 1em;
+
+  margin-top: 20px;
+
+  justify-items: center;
+}
+/* ===================== CARD ===================== */
+.card {
+  width: 100%;
+  max-width: 260px;
+
+  background: linear-gradient(145deg, #111827, #0b1220);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+
+  padding: 14px;
+
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ===================== TEXT ===================== */
+.status {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.value {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+.desc {
+  text-align: center;
+  font-size: 10px;
+  margin-top: 8px;
+  opacity: 0.6;
+}
+
+/* ===================== CANVAS FIX (CRITICAL) ===================== */
+canvas {
+  display: block;
+  margin: 0 auto;
+
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===================== CITY CANVAS ===================== */
+/* ===================== CITY SECTION ===================== */
+.city-description {
+  max-width: 600px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.75;
+  margin-bottom: 10px;
+  color: #cbd5e1;
+}
+
+/* wrapper gives it emphasis + separation */
+.city-wrapper {
+  position: relative;
+  margin-top: 10px;
+  padding: 20px;
+
+  border-radius: 20px;
+
+  background: radial-gradient(
+    circle at top,
+    rgba(46, 204, 113, 0.12),
+    transparent 60%
+  );
+  border: 1px solid rgba(46, 204, 113, 0.25);
+
+  box-shadow: 0 0 30px rgba(46, 204, 113, 0.15);
+}
+
+/* make the canvas visually dominant */
+#cityCanvas {
+  width: 220px !important;
+  height: 220px !important;
+
+  filter: drop-shadow(0 0 10px rgba(46, 204, 113, 0.35));
+  transform: scale(1.05);
+}
+
+/* optional: stronger title */
+h2 {
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 600px) {
+  .container {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

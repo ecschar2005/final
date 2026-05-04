@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Infrastructure Health Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="control-bar">
+        <label for="citySelect">Choose City:</label>
+        <select id="citySelect">
+          <option value="nyc">New York City</option>
+          <option value="london">London</option>
+          <option value="tokyo">Tokyo</option>
+          <option value="paris">Paris</option>
+        </select>
+      </div>
+
+      <h1>Infrastructure Status</h1>
+
+      <p class="description">
+        This dashboard visualizes real-time infrastructure conditions using
+        OpenWeather API data. Air quality is derived from pollutant
+        concentration levels, weather health is based on wind and precipitation
+        stress, road safety is estimated using weather-driven risk factors, and
+        flood risk evaluates rainfall and forecast data from the past 3 hours to
+        determine the city's flood risk. All values are normalized into a 0–100
+        score, with 100% indicating optimal operations.<br /><br />Updated in
+        real time (60s refresh)
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <div id="airStatus" class="status">--</div>
+          <canvas id="airCanvas" width="200" height="200"></canvas>
+          <div id="airValue" class="value">--</div>
+          <div class="desc">
+            Based on PM2.5, PM10, NO₂, O₃, SO₂, and CO levels from OpenWeather
+            Air Pollution API.
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="roadStatus" class="status">--</div>
+          <canvas id="roadCanvas" width="200" height="200"></canvas>
+          <div id="roadValue" class="value">--</div>
+          <div class="desc">
+            Based on wind speed, precipitation (rain/snow), and storm conditions
+            from OpenWeather Weather API.
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="weatherStatus" class="status">--</div>
+          <canvas id="weatherCanvas" width="200" height="200"></canvas>
+          <div id="weatherValue" class="value">--</div>
+          <div class="desc">
+            Derived from wind stress, rainfall intensity, and snowfall intensity
+            using normalized risk scaling.
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="floodStatus" class="status">--</div>
+          <canvas id="floodCanvas" width="200" height="200"></canvas>
+          <div id="floodValue" class="value">--</div>
+          <div class="desc">
+            Based on short-term (3h) and daily rainfall accumulation using
+            forecast data to estimate flash and sustained flood risk.
+          </div>
+        </div>
+      </div>
+
+      <h2>Overall City Infrastructure Health</h2>
+
+      <p class="city-description">
+        Composite infrastructure index derived from air quality (35%), weather
+        conditions (25%), and traffic stability (25%), with flood risk (15%).
+      </p>
+
+      <div class="city-wrapper">
+        <canvas id="cityCanvas" width="220" height="220"></canvas>
+      </div>
+      <script src="script.js"></script>
+    </div>
+  </body>
+</html>
